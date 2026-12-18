@@ -1,0 +1,13 @@
+name: Windows PowerShell checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  parse:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: powershell
+        run: .\tests\Check.ps1
