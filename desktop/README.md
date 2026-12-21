@@ -1,4 +1,4 @@
-# Windows Update Pause · 桌面测试版 1.0.2
+# Windows Update Pause · 桌面正式版 1.0.2
 
 适用 Windows 10 / 11 x64，依赖 .NET Framework 4.8 或更高的 4.x 版、Windows PowerShell 5.1 和任务计划程序。程序未签名，首次运行可能提示未知发布者。请只在有管理权限且允许调整更新策略的设备上使用。暂停会延迟安全补丁，不能取消已安排的重启。请留出维护时间安装更新。
 

@@ -54,4 +54,4 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" WindowsUpdatePause-win-x64.zip --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Windows Update Pause $GITHUB_REF_NAME · Windows x64" --notes "桌面测试版。解压后运行 WindowsUpdatePause.exe（未签名）。关闭窗口收到托盘，双击恢复，右键可彻底退出。退出不影响已启用的计划任务。暂停更新会推迟安全补丁。详见 desktop/README.md。"
+          gh release create "$GITHUB_REF_NAME" WindowsUpdatePause-win-x64.zip --repo "$GITHUB_REPOSITORY" --verify-tag --title "Windows Update Pause $GITHUB_REF_NAME · Windows x64" --notes "桌面正式版。解压后运行 WindowsUpdatePause.exe（未签名）。关闭窗口后最小化到系统托盘，双击恢复，右键可彻底退出。退出不影响已启用的计划任务。暂停更新会推迟安全补丁。详见 desktop/README.md。"

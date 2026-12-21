@@ -1,6 +1,6 @@
 # Windows Update Pause
 
-**[下载桌面测试版 v1.0.2 · Windows x64](https://github.com/ZY-OpenSource/Windows-Update-Pause/releases/tag/v1.0.2)** · [桌面版使用说明和源码](desktop/) · [English instructions](#english)
+**[下载桌面正式版 v1.0.2 · Windows x64](https://github.com/ZY-OpenSource/Windows-Update-Pause/releases/tag/v1.0.2)** · [桌面版使用说明和源码](desktop/) · [English instructions](#english)
 
 解压后运行 `WindowsUpdatePause.exe`。支持 Windows 10 / 11 x64，需要 .NET Framework 4.8、Windows PowerShell 5.1 和管理员权限。程序未签名。**暂停更新也会推迟安全补丁。**
 
@@ -8,7 +8,7 @@
 - 点击 × 收到系统托盘，双击盾牌恢复窗口。右键选择「彻底退出」仅退出桌面程序，计划任务仍会运行。
 - 如需撤销自动暂停，请在主界面关闭开关并确认。操作会恢复备份中的暂停日期，覆盖之后的手动调整。
 
-**Desktop preview** · [Download v1.0.2](https://github.com/ZY-OpenSource/Windows-Update-Pause/releases/tag/v1.0.2). Extract and run the unsigned EXE as administrator on Windows 10/11 x64 with .NET Framework 4.8 and Windows PowerShell 5.1. The UI is in Chinese. Close hides the window in the tray. Double-click to restore. Exiting the app leaves the scheduled task enabled. Pausing updates delays security fixes.
+**Desktop release** · [Download v1.0.2](https://github.com/ZY-OpenSource/Windows-Update-Pause/releases/tag/v1.0.2). Extract and run the unsigned EXE as administrator on Windows 10/11 x64 with .NET Framework 4.8 and Windows PowerShell 5.1. The UI is in Chinese. Close hides the window in the tray. Double-click to restore. Exiting the app leaves the scheduled task enabled. Pausing updates delays security fixes.
 
 ## PowerShell 脚本版
 
