@@ -1,0 +1,15 @@
+-target:winexe
+-platform:x64
+-optimize+
+-nostdlib+
+-deterministic+
+-win32manifest:app.manifest
+-win32icon:app.ico
+-out:WindowsUpdatePause.exe
+-r:mscorlib.dll,System.dll,System.Core.dll,System.Drawing.dll,System.Windows.Forms.dll,System.Web.Extensions.dll,System.Xaml.dll,WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xml.dll
+-resource:Controller.ps1,Controller.ps1
+-resource:Install.ps1,Install.ps1
+-resource:Undo.ps1,Undo.ps1
+-resource:Refresh-Pause.ps1,Refresh-Pause.ps1
+App.cs Engine.cs State.cs
+-resource:Octicons-LICENSE.txt,Octicons-LICENSE.txt

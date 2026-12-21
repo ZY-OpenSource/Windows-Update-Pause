@@ -1,3 +1,7 @@
 *.ps1 text eol=crlf
 *.md text eol=lf
 *.yml text eol=lf
+desktop/*.ps1 text eol=lf
+desktop/*.cs text eol=lf
+desktop/*.manifest text eol=lf
+desktop/*.sh text eol=lf

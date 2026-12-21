@@ -1,0 +1,57 @@
+name: Desktop
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.428'
+      - name: Build and test without modifying Windows Update
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $sdk = dotnet --list-sdks | Where-Object { $_ -match '^8\.0\.428 ' } | Select-Object -First 1
+          $compiler = Join-Path ($sdk.Split('[')[1].TrimEnd(']')) '8.0.428/Roslyn/bincore/csc.dll'
+          Invoke-WebRequest https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg -OutFile refs.zip
+          if ((Get-FileHash refs.zip).Hash -ne '8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2') { throw 'Reference package mismatch' }
+          Expand-Archive refs.zip refs
+          $lib = '-lib:refs/build/.NETFramework/v4.8'
+          dotnet $compiler -noconfig $lib '@compile.rsp'
+          python verify.py
+          $refs = Get-Content compile.rsp | Where-Object { $_ -match '^-(r:|nostdlib|platform|win32icon)' }
+          dotnet $compiler -noconfig $lib @refs -out:StateTests.exe StateTests.cs State.cs
+          ./StateTests.exe
+          dotnet $compiler -noconfig $lib @refs -main:TrayTests -out:TrayTests.exe App.cs State.cs TrayTests.cs
+          ./TrayTests.exe
+          $hash = (Get-FileHash WindowsUpdatePause.exe).Hash
+          Write-Host "EXE SHA256 $hash"
+          if ($hash -ne (Get-Content WindowsUpdatePause.sha256).Split(' ')[0]) { throw 'Unexpected binary' }
+          Compress-Archive WindowsUpdatePause.exe,README.md,LICENSE,Octicons-LICENSE.txt WindowsUpdatePause-win-x64.zip
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: desktop
+          path: desktop/WindowsUpdatePause-win-x64.zip
+  release:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" WindowsUpdatePause-win-x64.zip --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Windows Update Pause $GITHUB_REF_NAME · Windows x64" --notes "桌面测试版。解压后运行 WindowsUpdatePause.exe（未签名）。关闭窗口收到托盘，双击恢复，右键可彻底退出。退出不影响已启用的计划任务。暂停更新会推迟安全补丁。详见 desktop/README.md。"

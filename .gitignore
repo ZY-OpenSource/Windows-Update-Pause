@@ -3,3 +3,4 @@ Thumbs.db
 *.zip
 *.clixml
 *.log*
+desktop/*.exe
