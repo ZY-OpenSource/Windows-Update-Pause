@@ -5,3 +5,4 @@ desktop/*.ps1 text eol=lf
 desktop/*.cs text eol=lf
 desktop/*.manifest text eol=lf
 desktop/*.sh text eol=lf
+desktop/*.txt text eol=lf
